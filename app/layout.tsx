@@ -5,7 +5,7 @@ import './globals.css'
 
 export const metadata: Metadata = {
   title: 'Lista de Animes e Mangás',
-  description: 'Created with v0 and modified by Iago',
+  description: 'Created by Iago',
   generator: 'v0.app',
 }
 
