@@ -29,7 +29,7 @@ export default function HomePage() {
             </div>
           </div>
           <DashboardOverview key={`dashboard-${refreshKey}`} />
-          <CollectionBrowser key={`collection-${refreshKey}`} />
+          <CollectionBrowser key={`collection-${refreshKey}`} onRefresh={handleItemAdded} />
         </div>
       </main>
     </ProtectedRoute>

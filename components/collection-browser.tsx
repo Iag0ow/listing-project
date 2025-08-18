@@ -12,7 +12,7 @@ import DatabaseSetupGuide from "./database-setup-guide"
 import type { MediaEntry } from "@/lib/supabase/client"
 import { initializeDatabase, supabase } from "@/lib/supabase/database"
 
-export function CollectionBrowser() {
+export function CollectionBrowser({ onRefresh }: { onRefresh?: () => void }) {
   const [entries, setEntries] = useState<MediaEntry[]>([])
   const [searchTerm, setSearchTerm] = useState("")
   const [filterType, setFilterType] = useState<string>("all")
@@ -146,6 +146,7 @@ export function CollectionBrowser() {
         if (error) throw error
 
         setEntries((prev) => prev.map((entry) => (entry.id === updatedEntry.id ? updatedEntry : entry)))
+        if (onRefresh) onRefresh();
       } else {
         const { data, error } = await supabase
           .from("media_entries")
@@ -182,6 +183,7 @@ export function CollectionBrowser() {
         if (error) throw error
 
         setEntries((prev) => prev.filter((entry) => entry.id !== entryId))
+        if (onRefresh) onRefresh();
       } catch (error) {
         console.error("Error deleting entry:", error)
         alert("Erro ao excluir item. Tente novamente.")
