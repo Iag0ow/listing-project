@@ -163,7 +163,7 @@ export function CollectionBrowser() {
           })
           .select()
           .single()
-          
+
         if (error) throw error
 
         setEntries((prev) => [data, ...prev])
@@ -285,7 +285,7 @@ export function CollectionBrowser() {
                   alt={entry.title}
                   className="w-full h-full object-cover"
                 />
-                <div className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity flex gap-1">
+                <div className="absolute top-2 right-2 opacity-100 flex gap-1">
                   <Button size="sm" variant="secondary" onClick={() => handleEdit(entry)} className="h-8 w-8 p-0">
                     <Edit className="h-4 w-4" />
                   </Button>
