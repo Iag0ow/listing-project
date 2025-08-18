@@ -29,9 +29,19 @@ export function DashboardOverview() {
         setDatabaseReady(true)
         console.log("[v0] Dashboard: Database initialized, loading entries...")
 
+        // Buscar user_id do usuário logado
+        const { data: userData } = await supabase.auth.getUser()
+        const user_id = userData?.user?.id
+        if (!user_id) {
+          setEntries([])
+          setLoading(false)
+          return
+        }
+
         const { data, error } = await supabase
           .from("media_entries")
           .select("*")
+          .eq("user_id", user_id)
           .order("created_at", { ascending: false })
 
         if (error) {
@@ -320,10 +330,10 @@ export function DashboardOverview() {
                       <div className="flex-1 min-w-0">
                         <p className="font-medium truncate">{entry.title}</p>
                         <div className="flex items-center gap-2 mt-1">
-                          <Badge className={getTypeColor(entry.type)} variant="secondary" className="text-xs">
+                          <Badge className={`${getTypeColor(entry.type)} text-xs`} variant="secondary">
                             {entry.type === "anime" ? "Anime" : entry.type === "manga" ? "Mangá" : "Manhwa"}
                           </Badge>
-                          <Badge className={getStatusColor(entry.status)} variant="secondary" className="text-xs">
+                          <Badge className={`${getStatusColor(entry.status)} text-xs`} variant="secondary">
                             {entry.status === "assistindo"
                               ? "Assistindo"
                               : entry.status === "lendo"

@@ -39,9 +39,19 @@ export function CollectionBrowser() {
         setDatabaseReady(true)
         console.log("[v0] Database initialized, loading entries...")
 
+        // Buscar user_id do usuário logado
+        const { data: userData } = await supabase.auth.getUser()
+        const user_id = userData?.user?.id
+        if (!user_id) {
+          setEntries([])
+          setLoading(false)
+          return
+        }
+
         const { data, error } = await supabase
           .from("media_entries")
           .select("*")
+          .eq("user_id", user_id)
           .order("created_at", { ascending: false })
 
         if (error) {
@@ -108,6 +118,13 @@ export function CollectionBrowser() {
 
   const handleSave = async (updatedEntry: MediaEntry) => {
     try {
+      // Buscar user_id do usuário logado
+      const { data: userData } = await supabase.auth.getUser()
+      const user_id = userData?.user?.id
+      if (!user_id) {
+        alert("Usuário não autenticado.")
+        return
+      }
       if (updatedEntry.id && entries.find((e) => e.id === updatedEntry.id)) {
         const { error } = await supabase
           .from("media_entries")
@@ -121,8 +138,10 @@ export function CollectionBrowser() {
             genres: updatedEntry.genres,
             synopsis: updatedEntry.synopsis,
             image_url: updatedEntry.image_url,
+            user_id,
           })
           .eq("id", updatedEntry.id)
+          .eq("user_id", user_id)
 
         if (error) throw error
 
@@ -140,10 +159,11 @@ export function CollectionBrowser() {
             genres: updatedEntry.genres,
             synopsis: updatedEntry.synopsis,
             image_url: updatedEntry.image_url,
+            user_id,
           })
           .select()
           .single()
-
+          
         if (error) throw error
 
         setEntries((prev) => [data, ...prev])

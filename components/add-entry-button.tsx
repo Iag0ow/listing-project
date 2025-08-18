@@ -16,6 +16,14 @@ export function AddEntryButton({ onItemAdded }: AddEntryButtonProps) {
 
   const handleSave = async (entry: MediaEntry) => {
     try {
+            // Buscar user_id do usuário logado
+      const { data: userData } = await supabase.auth.getUser()
+      const user_id = userData?.user?.id
+      if (!user_id) {
+        alert("Usuário não autenticado.")
+        return
+      }
+
       const { data, error } = await supabase
         .from("media_entries")
         .insert({
@@ -28,6 +36,7 @@ export function AddEntryButton({ onItemAdded }: AddEntryButtonProps) {
           genres: entry.genres,
           synopsis: entry.synopsis,
           image_url: entry.image_url,
+          user_id: user_id, // Get the current user's ID
         })
         .select()
         .single()

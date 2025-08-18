@@ -18,4 +18,5 @@ export type MediaEntry = {
   image_url?: string
   created_at: string
   updated_at: string
+  user_id: string // ID do usuário que criou a entrada
 }
