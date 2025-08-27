@@ -78,6 +78,10 @@ export function DashboardOverview() {
   const animeCount = entries.filter((e) => e.type === "anime").length
   const mangaCount = entries.filter((e) => e.type === "manga").length
   const manhwaCount = entries.filter((e) => e.type === "manhwa").length
+  const manhuaCount = entries.filter((e) => e.type === "manhua").length
+  const donghuaCount = entries.filter((e) => e.type === "donghua").length
+  const webtoonCount = entries.filter((e) => e.type === "webtoon").length
+  const novelCount = entries.filter((e) => e.type === "novel").length
 
   const watchingCount = entries.filter((e) => e.status === "assistindo" || e.status === "lendo").length
   const completedCount = entries.filter((e) => e.status === "concluido").length
@@ -126,6 +130,14 @@ export function DashboardOverview() {
         return "bg-orange-100 text-orange-800 dark:bg-orange-900 dark:text-orange-300"
       case "manhwa":
         return "bg-teal-100 text-teal-800 dark:bg-teal-900 dark:text-teal-300"
+      case "manhua":
+        return "bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-300"
+      case "donghua":
+        return "bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-300"
+      case "webtoon":
+        return "bg-pink-100 text-pink-800 dark:bg-pink-900 dark:text-pink-300"
+      case "novel":
+        return "bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-300"
       default:
         return "bg-gray-100 text-gray-800"
     }
@@ -184,16 +196,14 @@ export function DashboardOverview() {
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">{totalEntries}</div>
-            <div className="flex gap-2 mt-2">
-              <Badge variant="outline" className="text-xs">
-                {animeCount} Animes
-              </Badge>
-              <Badge variant="outline" className="text-xs">
-                {mangaCount} Mangás
-              </Badge>
-              <Badge variant="outline" className="text-xs">
-                {manhwaCount} Manhwas
-              </Badge>
+            <div className="flex gap-2 mt-2 flex-wrap">
+              <Badge variant="outline" className="text-xs">{animeCount} Animes</Badge>
+              <Badge variant="outline" className="text-xs">{mangaCount} Mangás</Badge>
+              <Badge variant="outline" className="text-xs">{manhwaCount} Manhwas</Badge>
+              <Badge variant="outline" className="text-xs">{manhuaCount} Manhuas</Badge>
+              <Badge variant="outline" className="text-xs">{donghuaCount} Donghuas</Badge>
+              <Badge variant="outline" className="text-xs">{webtoonCount} Webtoons</Badge>
+              <Badge variant="outline" className="text-xs">{novelCount} Novels</Badge>
             </div>
           </CardContent>
         </Card>
@@ -331,7 +341,21 @@ export function DashboardOverview() {
                         <p className="font-medium truncate">{entry.title}</p>
                         <div className="flex items-center gap-2 mt-1">
                           <Badge className={`${getTypeColor(entry.type)} text-xs`} variant="secondary">
-                            {entry.type === "anime" ? "Anime" : entry.type === "manga" ? "Mangá" : "Manhwa"}
+                            {entry.type === "anime"
+                              ? "Anime"
+                              : entry.type === "manga"
+                              ? "Mangá"
+                              : entry.type === "manhwa"
+                              ? "Manhwa"
+                              : entry.type === "manhua"
+                              ? "Manhua"
+                              : entry.type === "donghua"
+                              ? "Donghua"
+                              : entry.type === "webtoon"
+                              ? "Webtoon"
+                              : entry.type === "novel"
+                              ? "Novel"
+                              : entry.type}
                           </Badge>
                           <Badge className={`${getStatusColor(entry.status)} text-xs`} variant="secondary">
                             {entry.status === "assistindo"

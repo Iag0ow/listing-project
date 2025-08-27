@@ -106,6 +106,14 @@ export function CollectionBrowser({ onRefresh }: { onRefresh?: () => void }) {
         return "bg-orange-100 text-orange-800 dark:bg-orange-900 dark:text-orange-300"
       case "manhwa":
         return "bg-teal-100 text-teal-800 dark:bg-teal-900 dark:text-teal-300"
+      case "manhua":
+        return "bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-300"
+      case "donghua":
+        return "bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-300"
+      case "webtoon":
+        return "bg-pink-100 text-pink-800 dark:bg-pink-900 dark:text-pink-300"
+      case "novel":
+        return "bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-300"
       default:
         return "bg-gray-100 text-gray-800"
     }
@@ -243,6 +251,10 @@ export function CollectionBrowser({ onRefresh }: { onRefresh?: () => void }) {
             <SelectItem value="anime">Anime</SelectItem>
             <SelectItem value="manga">Mangá</SelectItem>
             <SelectItem value="manhwa">Manhwa</SelectItem>
+            <SelectItem value="manhua">Manhua</SelectItem>
+            <SelectItem value="donghua">Donghua</SelectItem>
+            <SelectItem value="webtoon">Webtoon</SelectItem>
+            <SelectItem value="novel">Novel</SelectItem>
           </SelectContent>
         </Select>
         <Select value={filterStatus} onValueChange={setFilterStatus}>
@@ -313,7 +325,21 @@ export function CollectionBrowser({ onRefresh }: { onRefresh?: () => void }) {
               <CardContent className="pt-0 space-y-3">
                 <div className="flex gap-2">
                   <Badge className={getTypeColor(entry.type)} variant="secondary">
-                    {entry.type === "anime" ? "Anime" : entry.type === "manga" ? "Mangá" : "Manhwa"}
+                    {entry.type === "anime"
+                      ? "Anime"
+                      : entry.type === "manga"
+                      ? "Mangá"
+                      : entry.type === "manhwa"
+                      ? "Manhwa"
+                      : entry.type === "manhua"
+                      ? "Manhua"
+                      : entry.type === "donghua"
+                      ? "Donghua"
+                      : entry.type === "webtoon"
+                      ? "Webtoon"
+                      : entry.type === "novel"
+                      ? "Novel"
+                      : entry.type}
                   </Badge>
                   <Badge className={getStatusColor(entry.status)} variant="secondary">
                     {entry.status === "assistindo"

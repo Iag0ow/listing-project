@@ -8,7 +8,14 @@ export const supabase = createClient(supabaseUrl, supabaseAnonKey)
 export type MediaEntry = {
   id: string
   title: string
-  type: "anime" | "manga" | "manhwa"
+  type:
+    | "anime"
+    | "manga"
+    | "manhwa"
+    | "manhua"
+    | "donghua"
+    | "webtoon"
+    | "novel"
   status: "assistindo" | "lendo" | "concluido" | "pausado" | "abandonado" | "pretendo_assistir" | "pretendo_ler"
   rating?: "nao_avaliado" | "amei" | "gostei" | "nao_gostei" | "abandonei" | "favorito"
   progress: number

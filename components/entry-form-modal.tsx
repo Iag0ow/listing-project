@@ -12,6 +12,7 @@ import { Textarea } from "@/components/ui/textarea"
 import { Badge } from "@/components/ui/badge"
 import { X, Plus } from "lucide-react"
 import type { MediaEntry } from "@/lib/supabase/client"
+import { supabase } from "@/lib/supabase/client"
 
 interface EntryFormModalProps {
   open: boolean
@@ -52,9 +53,13 @@ export function EntryFormModal({ open, onOpenChange, entry, onSave }: EntryFormM
     }
   }, [entry, open])
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     if (!formData.title) return
+
+    // Buscar user_id do usuário logado
+    const { data: userData } = await supabase.auth.getUser()
+    const user_id = userData?.user?.id || ""
 
     const newEntry: MediaEntry = {
       id: entry?.id || crypto.randomUUID(),
@@ -69,6 +74,7 @@ export function EntryFormModal({ open, onOpenChange, entry, onSave }: EntryFormM
       synopsis: formData.synopsis,
       created_at: entry?.created_at || new Date().toISOString(),
       updated_at: new Date().toISOString(),
+      user_id,
     }
 
     onSave(newEntry)
@@ -123,6 +129,10 @@ export function EntryFormModal({ open, onOpenChange, entry, onSave }: EntryFormM
                   <SelectItem value="anime">Anime</SelectItem>
                   <SelectItem value="manga">Mangá</SelectItem>
                   <SelectItem value="manhwa">Manhwa</SelectItem>
+                  <SelectItem value="manhua">Manhua</SelectItem>
+                  <SelectItem value="donghua">Donghua</SelectItem>
+                  <SelectItem value="webtoon">Webtoon</SelectItem>
+                  <SelectItem value="novel">Novel</SelectItem>
                 </SelectContent>
               </Select>
             </div>
@@ -152,8 +162,8 @@ export function EntryFormModal({ open, onOpenChange, entry, onSave }: EntryFormM
             <div className="space-y-2">
               <Label htmlFor="rating">Avaliação</Label>
               <Select
-                value={formData.rating as string}
-                onValueChange={(value) => setFormData((prev) => ({ ...prev, rating: value }))}
+                value={formData.rating as MediaEntry["rating"]}
+                onValueChange={(value) => setFormData((prev) => ({ ...prev, rating: value as MediaEntry["rating"] }))}
               >
                 <SelectTrigger>
                   <SelectValue />
